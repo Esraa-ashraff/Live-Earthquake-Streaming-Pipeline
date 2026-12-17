@@ -217,7 +217,6 @@ Verified on the project environment:
 * Airflow reaches WebHDFS and InfluxDB; both DAGs ran successfully (`airflow dags test`).
 * Grafana renders the dashboard from InfluxDB.
 
-Not covered: load testing, failure-recovery tests (agent crash, broker restart), long-running stability beyond a few days.
 
 ## 9. Glossary
 
