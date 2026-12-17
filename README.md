@@ -2,7 +2,7 @@
 
 **EMSC SeismicPortal → Flume → Kafka → (Spark Streaming → InfluxDB → Grafana) + (Flume → HDFS → Airflow → InfluxDB)**
 
-A Big Data streaming project (NTI Big Data Engineering track) that monitors **real, live earthquake events** published by the Euro-Mediterranean Seismological Centre (EMSC), with a focus on Egypt and the Eastern Mediterranean. Every record comes from a live public source: no generators, no simulated data, and no custom code on the ingestion path.
+A Big Data streaming project that monitors **real, live earthquake events** published by the Euro-Mediterranean Seismological Centre (EMSC), with a focus on Egypt and the Eastern Mediterranean. Every record comes from a live public source: no generators, no simulated data, and no custom code on the ingestion path.
 
 > **Disclaimer.** This project is for **monitoring and public awareness only**. It shows earthquakes that *already happened*. It does **not** predict earthquakes, does **not** provide early warning, and cannot tell whether an area is safe. Earthquakes cannot be predicted.
 
