@@ -49,8 +49,8 @@ flowchart LR
 ├── airflow/dags/
 │   ├── hdfs_quakes_archive_check.py   ← hourly: is the archive filling up?
 │   └── quakes_daily_summary.py        ← daily: HDFS → summary → InfluxDB
-├── grafana/                      ← Flux queries for every panel (+ exported dashboard JSON)
-├── docker/                       ← compose templates (no secrets)
+├── grafana/                      ← Flux queries for every panel 
+├── docker/                       ← compose templates 
 └── images/                     ← screenshots of the working pipeline
 ```
 
