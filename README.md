@@ -51,7 +51,7 @@ flowchart LR
 │   └── quakes_daily_summary.py        ← daily: HDFS → summary → InfluxDB
 ├── grafana/                      ← Flux queries for every panel (+ exported dashboard JSON)
 ├── docker/                       ← compose templates (no secrets)
-└── evidence/                     ← screenshots of the working pipeline
+└── images/                     ← screenshots of the working pipeline
 ```
 
 ## Quick start
@@ -79,15 +79,15 @@ Full details and troubleshooting are in [`docs/RUNBOOK.md`](docs/RUNBOOK.md). Sh
 
 Panels: global earthquake map, earthquakes per hour, largest recorded magnitude, largest recorded place, recent events table, earthquakes by magnitude class, top-10 regions, and a daily-summary panel fed by Airflow. 
 
-Screenshots are in [`evidence/`](evidence/).
+Screenshots are in [`images/`](images/).
 
 ## Data
 
 * **Feed:** `https://www.seismicportal.eu/fdsnws/event/1/query?limit=50&format=json` (latest 50 events, worldwide).
 * The feed is **polled**, not pushed, so the same event appears in many polls. Consumers remove duplicates by the event id (`unid`).
-* The global feed contains few events near Egypt at any given time; the map highlights the region but does not depend on a new Egypt event during a demo.
 
 
 ## Author
 
 *Esraa Ashraf*
+esraashraf09@gmail.com
