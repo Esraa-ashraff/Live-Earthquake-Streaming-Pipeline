@@ -77,7 +77,7 @@ Full details and troubleshooting are in [`docs/RUNBOOK.md`](docs/RUNBOOK.md). Sh
 
 ## Dashboard
 
-Panels: global earthquake map, earthquakes per hour, largest recorded magnitude, largest recorded place, recent events table, earthquakes by magnitude class, top-10 regions, and a daily-summary panel fed by Airflow. A visible text panel repeats the "no prediction / no early warning" disclaimer.
+Panels: global earthquake map, earthquakes per hour, largest recorded magnitude, largest recorded place, recent events table, earthquakes by magnitude class, top-10 regions, and a daily-summary panel fed by Airflow. 
 
 Screenshots are in [`evidence/`](evidence/).
 
@@ -87,18 +87,7 @@ Screenshots are in [`evidence/`](evidence/).
 * The feed is **polled**, not pushed, so the same event appears in many polls. Consumers remove duplicates by the event id (`unid`).
 * The global feed contains few events near Egypt at any given time; the map highlights the region but does not depend on a new Egypt event during a demo.
 
-## Honest limitations
 
-* Polling every 60 s, not true push (Flume has no WebSocket source).
-* One Kafka message is an *envelope* containing up to 50 events, not one event.
-* Single-node HDFS (replication shows 3 but only one DataNode exists, so blocks report as under-replicated; harmless for this project).
-* Single Kafka broker, memory channels in Flume (an agent crash can lose the few messages in flight).
-* Educational project: not an alert system.
+## Author
 
-## Security note
-
-Never commit passwords, API tokens or `.env` files. The InfluxDB token lives only in an Airflow Variable and in your local environment. See `.gitignore` and `.env.example`.
-
-## License / author
-
-*Add your license and your name here.*
+*Esraa Ashraf*
