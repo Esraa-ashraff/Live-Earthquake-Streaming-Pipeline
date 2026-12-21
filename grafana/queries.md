@@ -116,34 +116,3 @@ from(bucket: "metrics")
   |> sort(columns: ["_time"], desc: true)
   |> limit(n: 20)
 ```
-
-## 8. Largest magnitude with its region — not yet confirmed
-
-The project conversation ended before this joined query's result was confirmed. It separates numeric magnitude values from string region values, then joins the maximum event to its region using `_time` and `event_id`. Use a **Table** panel to show `magnitude` and `place`.
-
-```flux
-largest =
-  from(bucket: "metrics")
-    |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
-    |> filter(fn: (r) => r._measurement == "quake" and r._field == "magnitude")
-    |> keep(columns: ["_time", "event_id", "_value"])
-    |> group(columns: [])
-    |> max(column: "_value")
-    |> rename(columns: {_value: "magnitude"})
-
-places =
-  from(bucket: "metrics")
-    |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
-    |> filter(fn: (r) => r._measurement == "quake" and r._field == "region")
-    |> keep(columns: ["_time", "event_id", "_value"])
-    |> rename(columns: {_value: "place"})
-    |> group(columns: [])
-
-join(
-  tables: {m: largest, p: places},
-  on: ["_time", "event_id"]
-)
-  |> keep(columns: ["_time", "event_id", "magnitude", "place"])
-```
-
-
