@@ -79,6 +79,7 @@ Full details and troubleshooting are in [`docs/RUNBOOK.md`](docs/RUNBOOK.md). Sh
 
 Panels: global earthquake map, earthquakes per hour, largest recorded magnitude, largest recorded place, recent events table, earthquakes by magnitude class, top-10 regions, and a daily-summary panel fed by Airflow. 
 
+![Grafana earthquake dashboard](images/The full Grafana dashboard.png)
 
 
 ## Data
